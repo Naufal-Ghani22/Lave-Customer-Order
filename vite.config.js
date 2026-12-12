@@ -20,8 +20,10 @@ function isiAlamat(env) {
 }
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), 'VITE_');
+  const env = loadEnv(mode, process.cwd(), ['VITE_', 'NEXT_PUBLIC_']);
+  env.VITE_SUPABASE_URL ||= env.NEXT_PUBLIC_SUPABASE_URL;
   return {
+    envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
     plugins: [react(), isiAlamat(env)],
     server: {
       port: 3000,
